@@ -42,9 +42,44 @@
     combos {
         compatible = "zmk,combos";
 
-        moving {
-            bindings = <&mo 5>;
-            key-positions = <49 52>;
+        leftp {
+            bindings = <&kp LEFT_PARENTHESIS>;
+            key-positions = <27 28>;
+        };
+
+        rightp {
+            bindings = <&kp RIGHT_PARENTHESIS>;
+            key-positions = <31 32>;
+        };
+
+        leftb {
+            bindings = <&kp LEFT_BRACKET>;
+            key-positions = <39 40>;
+        };
+
+        leftc {
+            bindings = <&kp LEFT_BRACE>;
+            key-positions = <16 15>;
+        };
+
+        rightb {
+            bindings = <&kp RIGHT_BRACKET>;
+            key-positions = <43 44>;
+        };
+
+        rightc {
+            bindings = <&kp RIGHT_BRACE>;
+            key-positions = <19 20>;
+        };
+
+        lt {
+            bindings = <&kp LESS_THAN>;
+            key-positions = <26 25>;
+        };
+
+        gt {
+            bindings = <&kp GREATER_THAN>;
+            key-positions = <33 34>;
         };
     };
 
@@ -53,12 +88,12 @@
 
         QWERTY {
             bindings = <
-&kp C_MUTE        &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_AC_CUT  &kp C_AC_COPY    &kp C_AC_PASTE    &kp C_AC_UNDO  &kp C_AC_REDO  &kp C_AC_SEARCH  &kp C_AL_WWW  &kp K_REFRESH  &mo 2
-&kp TAB           &mt LS(Q) Q        &mt LS(W) W      &mt LS(E) E   &mt LS(R) R      &mt LS(T) T       &mt LS(Y) Y    &mt LS(U) U    &mt LS(I) I      &mt LS(O) O   &mt LS(P) P    &kp LEFT_BRACKET
-&kp LEFT_CONTROL  &mt LS(A) A        &mt LS(S) S      &mt LS(D) D   &mt LS(F) F      &mt LS(G) G       &mt LS(H) H    &mt LS(J) J    &mt LS(K) K      &mt LS(L) L   &kp SEMI       &kp SQT
-&kp LEFT_SHIFT    &mt LS(Z) Z        &mt LS(X) X      &mt LS(C) C   &mt LS(V) V      &mt LS(B) B       &mt LS(N) N    &mt LS(M) M    &kp COMMA        &kp DOT       &kp FSLH       &kp ENTER
-                                                      &kp LEFT_GUI  &lt 3 BACKSPACE  &kp LS(ENTER)     &kp ESCAPE     &lt 4 SPACE
-                                                                    &mkp LCLK        &mkp RCLK         &mo 1
+&mo 1             &none        &none        &none         &none            &none            &none        &none        &none        &none        &none        &mo 2
+&kp TAB           &mt LS(Q) Q  &mt LS(W) W  &mt LS(E) E   &mt LS(R) R      &mt LS(T) T      &mt LS(Y) Y  &mt LS(U) U  &mt LS(I) I  &mt LS(O) O  &mt LS(P) P  &kp LEFT_BRACKET
+&kp LEFT_CONTROL  &mt LS(A) A  &mt LS(S) S  &mt LS(D) D   &mt LS(F) F      &mt LS(G) G      &mt LS(H) H  &mt LS(J) J  &mt LS(K) K  &mt LS(L) L  &kp SEMI     &kp SQT
+&kp LEFT_SHIFT    &mt LS(Z) Z  &mt LS(X) X  &mt LS(C) C   &mt LS(V) V      &mt LS(B) B      &mt LS(N) N  &mt LS(M) M  &kp COMMA    &kp DOT      &kp FSLH     &kp ENTER
+                                            &kp LEFT_GUI  &lt 3 BACKSPACE  &kp LS(ENTER)    &kp ESCAPE   &lt 4 SPACE
+                                                          &mkp LCLK        &mkp RCLK        &kp CAPS
             >;
         };
 
@@ -86,34 +121,23 @@
 
         scroll-layers {
             bindings = <
-&none      &none            &none          &none      &none           &none           &none              &none           &none   &none   &none   &none
-&kp TILDE  &kp EXCLAMATION  &kp AT_SIGN    &kp PLUS   &kp PIPE        &kp GRAVE       &kp DOUBLE_QUOTES  &kp N7          &kp N8  &kp N9  &none   &kp DELETE
-&none      &kp PERCENT      &kp DOLLAR     &kp CARET  &kp MINUS       &kp ASTERISK    &kp COLON          &kp N1          &kp N2  &kp N3  &kp N0  &kp BACKSPACE
-&none      &kp AMPERSAND    &kp BACKSLASH  &kp HASH   &kp UNDERSCORE  &kp QUESTION    &kp EQUAL          &kp N4          &kp N5  &kp N6  &none   &none
-                                           &none      &none           &To0_macro      &kp C_AC_COPY      &kp C_AC_PASTE
+&none      &none            &none          &none      &none           &none           &none              &none   &none   &none   &none   &none
+&kp TILDE  &kp EXCLAMATION  &kp AT_SIGN    &kp PLUS   &kp PIPE        &kp GRAVE       &kp DOUBLE_QUOTES  &kp N7  &kp N8  &kp N9  &none   &kp DELETE
+&none      &kp PERCENT      &kp DOLLAR     &kp CARET  &kp MINUS       &kp ASTERISK    &kp COLON          &kp N1  &kp N2  &kp N3  &kp N0  &kp BACKSPACE
+&none      &kp AMPERSAND    &kp BACKSLASH  &kp HASH   &kp UNDERSCORE  &kp QUESTION    &kp EQUAL          &kp N4  &kp N5  &kp N6  &none   &none
+                                           &none      &none           &To0_macro      &none              &none
                                                       &none           &none           &none
             >;
         };
 
         snipe-layers {
             bindings = <
-&none  &none             &none              &none                 &none                  &none           &none           &none           &none          &none            &none  &none
-&none  &none             &none              &kp LEFT_BRACE        &kp RIGHT_BRACE        &none           &kp HOME        &kp END         &kp PAGE_DOWN  &kp PAGE_UP      &none  &none
-&none  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &none           &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW   &kp RIGHT_ARROW  &none  &none
-&none  &kp LESS_THAN     &kp GREATER_THAN   &none                 &none                  &none           &none           &none           &none          &none            &none  &none
-                                            &none                 &kp C_AC_REFRESH       &kp QUESTION    &none           &none
+&none  &none             &none              &none                 &none                  &none           &none               &none              &none           &none                &none  &none
+&none  &none             &none              &kp LEFT_BRACE        &kp RIGHT_BRACE        &none           &none               &kp LC(BACKSPACE)  &kp LC(DELETE)  &none                &none  &none
+&none  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &none           &kp LC(LEFT_ARROW)  &kp END            &kp HOME        &kp LC(RIGHT_ARROW)  &none  &none
+&none  &kp LESS_THAN     &kp GREATER_THAN   &none                 &none                  &none           &kp LEFT_ARROW      &kp DOWN_ARROW     &kp UP_ARROW    &kp RIGHT            &none  &none
+                                            &none                 &none                  &kp QUESTION    &none               &none
                                                                   &none                  &none           &none
-            >;
-        };
-
-        Moving {
-            bindings = <
-&trans  &trans  &trans  &trans             &trans       &trans    &trans              &trans        &trans            &trans         &trans  &trans
-&trans  &trans  &trans  &trans             &trans       &trans    &trans              &trans        &trans            &trans         &trans  &trans
-&trans  &trans  &trans  &kp LC(BACKSPACE)  &kp LC(DEL)  &trans    &kp LC(LEFT_ARROW)  &kp LC(DOWN)  &kp LC(UP_ARROW)  &kp LC(RIGHT)  &trans  &trans
-&trans  &trans  &trans  &trans             &trans       &trans    &kp HOME            &kp LC(END)   &kp LC(HOME)      &kp END        &trans  &trans
-                        &trans             &trans       &trans    &trans              &trans
-                                           &trans       &trans    &trans
             >;
         };
     };
