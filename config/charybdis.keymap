@@ -39,7 +39,14 @@
         };
     };
 
-    combos { compatible = "zmk,combos"; };
+    combos {
+        compatible = "zmk,combos";
+
+        rctrl {
+            bindings = <&kp RCTRL>;
+            key-positions = <49 52>;
+        };
+    };
 
     keymap {
         compatible = "zmk,keymap";
